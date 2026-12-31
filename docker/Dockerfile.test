@@ -1,7 +1,9 @@
 # A versão da imagem precisa ser a mesma do @playwright/test do package.json.
-FROM mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+# v1.66.1-noble (presa pelo digest: atualizar o digest junto com a versão)
+FROM mcr.microsoft.com/playwright@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
 
-RUN corepack enable pnpm
+# A imagem traz Node 26, que não tem mais corepack: pnpm na versão exata do packageManager.
+RUN npm install -g pnpm@10.34.4
 
 # Set user created by playwright image for non-root execution
 USER pwuser
@@ -9,7 +11,7 @@ USER pwuser
 WORKDIR /usr/src/app
 
 # Cache package installation
-COPY --chown=pwuser:pwuser package.json pnpm-lock.yaml ./
+COPY --chown=pwuser:pwuser package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 EXPOSE 3000

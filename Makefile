@@ -41,23 +41,23 @@ build-test: start-setup
 	@docker compose -f ./docker/docker-compose.test.yml build
 
 test: start-setup build-test
-	@docker compose -f ./docker/docker-compose.test.yml run valorant-tips-test pnpm test
+	@docker compose -f ./docker/docker-compose.test.yml run --rm valorant-tips-test pnpm test
 	@docker compose -f ./docker/docker-compose.test.yml rm -f -s -v valorant-tips-test
 
 test-e2e: start-setup build-test
-	@docker compose -f ./docker/docker-compose.test.yml run valorant-tips-test pnpm test:e2e
+	@docker compose -f ./docker/docker-compose.test.yml run --rm valorant-tips-test pnpm test:e2e
 	@docker compose -f ./docker/docker-compose.test.yml rm -f -s -v valorant-tips-test
 
 test-a11y: start-setup build-test
-	@docker compose -f ./docker/docker-compose.test.yml run valorant-tips-test pnpm exec playwright test --grep @a11y
+	@docker compose -f ./docker/docker-compose.test.yml run --rm valorant-tips-test pnpm exec playwright test --grep @a11y
 	@docker compose -f ./docker/docker-compose.test.yml rm -f -s -v valorant-tips-test
 
 test-bdd: start-setup build-test
-	@docker compose -f ./docker/docker-compose.test.yml run valorant-tips-test pnpm test:bdd
+	@docker compose -f ./docker/docker-compose.test.yml run --rm valorant-tips-test pnpm test:bdd
 	@docker compose -f ./docker/docker-compose.test.yml rm -f -s -v valorant-tips-test
 
 test-bash: start-setup build-test
-	@docker compose -f ./docker/docker-compose.test.yml run valorant-tips-test /bin/bash
+	@docker compose -f ./docker/docker-compose.test.yml run --rm valorant-tips-test /bin/bash
 
 status:
 	@docker stats
