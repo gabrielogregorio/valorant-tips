@@ -1,6 +1,5 @@
-import { api } from '@/libs/api';
 import { formatI18n } from '@/libs/i18n';
-import { useRequestCacheCustomSwr } from '@/libs/useRequestCache';
+import { useApiQuery } from '@/libs/useRequestCache';
 
 type SuggestionsType = {
   createdAt: string;
@@ -13,9 +12,7 @@ type SuggestionsType = {
 };
 
 export const useFetchSuggestions = () => {
-  const { data, error, isLoading, mutate } = useRequestCacheCustomSwr('/suggestions', (url: string) =>
-    api.get<SuggestionsType[]>(url),
-  );
+  const { data, error, isLoading, mutate } = useApiQuery<SuggestionsType[]>('/suggestions');
 
   return {
     data,

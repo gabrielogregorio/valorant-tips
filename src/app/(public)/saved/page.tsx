@@ -2,7 +2,8 @@
 
 import { PageContainer } from '@/atoms/PageContainer';
 import { TitleAndSubtitle } from '@/molecules/TitleAndSubTitle';
-import { PostsServiceType, useFetchStablePosts } from '@/shared/hooks/useFetchPosts';
+import { useFetchStablePosts } from '@/shared/hooks/useFetchPosts';
+import type { PostsServiceType } from '@/shared/schemas/apiSchemas';
 import { PostCard } from '@Features/posts/PostCard';
 
 import { useSavedPost } from '@/shared/hooks/useSavedPost';
@@ -11,7 +12,7 @@ import { Skeleton } from '@/molecules/Skeleton';
 
 export default function Page() {
   const { savedIds } = useSavedPost();
-  const { posts, isLoading, error } = useFetchStablePosts({});
+  const { posts, isLoading, error } = useFetchStablePosts();
 
   if (isLoading) {
     return (

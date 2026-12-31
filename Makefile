@@ -1,4 +1,4 @@
-.PHONY: dev test build down stop logs bash delete-universe
+.PHONY: dev test build down stop logs bash
 
 d: dev
 la: logs
@@ -8,7 +8,7 @@ start-setup:
 	@if [ ! -f .env ]; then cp .env.example .env; fi
 
 dev: start-setup
-	@docker compose -f ./docker/docker-compose.dev.yml up -d
+	@docker compose -f ./docker/docker-compose.dev.yml up -d --build --renew-anon-volumes
 
 dev-debug: start-setup
 	@docker compose -f ./docker/docker-compose.dev.yml run --rm --service-ports valorant-tips-web pnpm dev:debug
@@ -38,7 +38,6 @@ logs:
 
 build-test: start-setup
 	@docker compose -f ./docker/docker-compose.test.yml down --remove-orphans --volumes
-	@docker volume prune -f
 	@docker compose -f ./docker/docker-compose.test.yml build
 
 test: start-setup build-test
@@ -60,25 +59,5 @@ test-bdd: start-setup build-test
 test-bash: start-setup build-test
 	@docker compose -f ./docker/docker-compose.test.yml run valorant-tips-test /bin/bash
 
-# Cleaning
-
-delete-universe:
-	@make down && make delete-all-containers && make delete-all-networks && make delete-all-volumes && make delete-all-images && make delete-all-unsed-images && pnpm cache clean
-
-delete-all-unsed-images:
-	@docker image prune -a -f
-
 status:
 	@docker stats
-
-delete-all-containers:
-	@docker ps -aq | xargs -r docker rm -f
-
-delete-all-networks:
-	@docker network ls -q | grep -v -e "bridge" -e "host" -e "none" | xargs -r docker network rm
-
-delete-all-volumes:
-	@docker volume ls -q | xargs -r docker volume rm
-
-delete-all-images:
-	@docker images -q | xargs -r docker rmi -f

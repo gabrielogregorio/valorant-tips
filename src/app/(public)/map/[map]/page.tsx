@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { AgentType } from '@/shared/hooks/useFetchAgents';
-import { MapsType } from '@/shared/hooks/useFetchMaps';
+import type { AgentType } from '@/shared/schemas/apiSchemas';
+import type { MapsType } from '@/shared/schemas/apiSchemas';
 import { Image } from '@/libs/image';
 import { TitleAndSubtitle } from '@/molecules/TitleAndSubTitle';
 import { PageContainer } from '@/atoms/PageContainer';
@@ -32,7 +32,7 @@ export default async function ChoiceAgentAfterMap({ params }: { params: Promise<
             type="button"
             key={agents.id}
             href={`/posts?agents=${agents.id}&maps=${map}`}
-            className={'hover:scale-105 transition-transform duration-150'}>
+            className="hover:scale-105 transition-transform duration-150">
             <Image
               src={agents.imageUrl}
               alt={agents.name}

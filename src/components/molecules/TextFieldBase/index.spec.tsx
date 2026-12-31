@@ -4,14 +4,14 @@ import { render, screen, type } from '@/libs/test-utils/test-utils';
 
 describe('TextFieldBase', () => {
   it('should render a default variant', async () => {
-    const fn = jest.fn();
+    const fn = vi.fn();
     const { container } = render(
       <TextFieldBase
         id="example"
         label="label-example"
         name="name"
         value="value"
-        onChange={(e) => fn(e.target.value)}
+        onChange={(event) => fn(event.target.value)}
       />,
     );
 
@@ -20,18 +20,18 @@ describe('TextFieldBase', () => {
     expect(await a11yValidations(container)).toHaveNoViolations();
     expect(component).toBeInTheDocument();
     expect(component!.tagName).toBe('INPUT');
-    expect(component).toHaveClass('text-content-fg');
+    expect(component).toHaveValue('value');
   });
 
   it('should type text field base', async () => {
-    const fn = jest.fn();
+    const fn = vi.fn();
     render(
       <TextFieldBase
         id="example"
         label="label-example"
         name="name"
         value="value"
-        onChange={(e) => fn(e.target.value)}
+        onChange={(event) => fn(event.target.value)}
       />,
     );
 

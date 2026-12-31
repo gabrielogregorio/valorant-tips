@@ -1,0 +1,9 @@
+engines:
+  duplication:
+    exclude_paths:
+      - '**/*.spec.ts'
+      - '**/*.spec.tsx'
+      - 'tests/**'
+
+exclude_paths:
+  - 'docs/**'

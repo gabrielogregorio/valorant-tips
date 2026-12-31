@@ -43,7 +43,7 @@ const UpdateProfilePassword = () => {
 
         {success ? <SuccessMessage text={success} /> : undefined}
 
-        <Button type="submit" variant={'primary'} disabled={isLoading}>
+        <Button type="submit" variant="primary" disabled={isLoading}>
           {isLoading ? 'ATUALIZANDO SENHA...' : 'ATUALIZAR SENHA'}
         </Button>
       </div>

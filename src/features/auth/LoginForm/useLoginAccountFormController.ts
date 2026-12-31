@@ -66,8 +66,10 @@ export const useLoginAccountFormController = () => {
     }
 
     ClientCookies.setCookie(authCookieName, token, {
-      // httpOnly: true,
       expires: new Date(expiresAtIso),
+      path: '/',
+      sameSite: 'lax',
+      secure: window.location.protocol === 'https:',
     });
     setSuccess('Login realizado com sucesso');
     setIsLoading(false);

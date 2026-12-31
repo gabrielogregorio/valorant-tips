@@ -63,7 +63,7 @@ export const SuggestionsAdmin = () => {
           <SuggestionCard
             key={suggestion.id}
             description={suggestion.description}
-            postTitle={'suggestion.post?.title'}
+            postTitle="suggestion.post?.title"
             postId={suggestion.postId}
             email={suggestion.email}
             createdAt={suggestion.createdAt}

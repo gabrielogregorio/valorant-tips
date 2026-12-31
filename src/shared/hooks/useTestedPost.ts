@@ -1,15 +1,13 @@
 'use client';
 
-import { useCallback, useState } from 'react';
-import { getTestedIds, toggleTested } from '../store/postInteractions';
+import { usePostInteractionsStore } from '@/shared/store/postInteractions';
+import { useHydratePostInteractions } from './usePostInteractions';
 
 export function useTestedPost() {
-  const [testedIds, setTestedIds] = useState<string[]>(() => getTestedIds());
+  useHydratePostInteractions();
 
-  const toggle = useCallback((id: string) => {
-    toggleTested(id);
-    setTestedIds(getTestedIds());
-  }, []);
+  const testedIds = usePostInteractionsStore((state) => state.testedIds);
+  const toggle = usePostInteractionsStore((state) => state.toggleTested);
 
   return { testedIds, toggle };
 }

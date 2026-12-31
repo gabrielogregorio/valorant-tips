@@ -1,17 +1,14 @@
 name: 'Setup Environment'
-description: 'Sets up Node.js 22, PNPM, and caches dependencies for NextJS UI tests'
+description: 'Node.js 24 + pnpm com cache de dependências'
 runs:
   using: 'composite'
   steps:
-    - uses: pnpm/action-setup@v4
-      name: Pnpm Action Setup
-      with:
-        version: 10
+    - uses: pnpm/action-setup@v6
 
-    - name: Use Node.js 22
-      uses: actions/setup-node@v4
+    - name: Use Node.js 24
+      uses: actions/setup-node@v7
       with:
-        node-version: 22
+        node-version: 24
         cache: 'pnpm'
 
     - name: Install dependencies

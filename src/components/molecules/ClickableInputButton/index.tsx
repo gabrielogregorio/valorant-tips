@@ -20,7 +20,7 @@ export const ClickableInputButton = ({
   const Icon = Icons[icon];
   return (
     <Button
-      variant={'text'}
+      variant="text"
       onClick={onClick}
       aria-label={ariaLabel}
       disabled={disabled}

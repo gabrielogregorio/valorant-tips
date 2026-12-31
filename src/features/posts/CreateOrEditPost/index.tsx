@@ -8,14 +8,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2, Loader2, RefreshCcw } from 'lucide-react';
 import { StepEditor } from './components/StepEditor';
 import { SelectableCard } from '@/molecules/SelectableCard';
-import { AgentType, useFetchAgents } from '@/shared/hooks/useFetchAgents';
-import { MapsType, useFetchMaps } from '@/shared/hooks/useFetchMaps';
+import { useFetchAgents } from '@/shared/hooks/useFetchAgents';
+import type { AgentType } from '@/shared/schemas/apiSchemas';
+import { useFetchMaps } from '@/shared/hooks/useFetchMaps';
+import type { MapsType } from '@/shared/schemas/apiSchemas';
 import { Button } from '@/molecules/Button';
-import { PostsServiceType } from '@/shared/hooks/useFetchPosts';
+import type { PostsServiceType } from '@/shared/schemas/apiSchemas';
 import { api } from '@/libs/api';
 import { TextFieldFormExternal } from '@/libs/react-hook-form/TextFieldForm';
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
 
 type SubmitStatus = 'idle' | 'loading' | 'success' | 'error';
 
@@ -62,7 +62,7 @@ export const CreateOrEditPost = () => {
 
   const [selectedAgents, setSelectedAgents] = useState<string[]>([]);
   const [selectedMaps, setSelectedMaps] = useState<string[]>([]);
-  const [steps, setSteps] = useState<Step[]>([]);
+  const [steps, setSteps] = useState<Step[]>(() => (isEditing ? [] : [{ id: crypto.randomUUID(), description: '' }]));
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [initialLoading, setInitialLoading] = useState<boolean>(isEditing);
@@ -73,20 +73,18 @@ export const CreateOrEditPost = () => {
     isValid &&
     selectedAgents.length > 0 &&
     selectedMaps.length > 0 &&
-    steps.every((s) => s.description.trim().length > 0) &&
-    steps.every((s) => s.imageFile != null || s.imageUrl != null) &&
+    steps.every((step) => step.description.trim().length > 0) &&
+    steps.every((step) => step.imageFile != null || step.imageUrl != null) &&
     !isLoading;
 
   useEffect(() => {
     if (!isEditing) {
-      setSteps([{ id: crypto.randomUUID(), description: '' }]);
       return;
     }
 
     const fetchPost = async () => {
       try {
-        const res = (await api.get<{ meta: { timestamp: string }; data: PostsServiceType }>(`${BASE_URL}/posts/${id}`))
-          .data.data;
+        const res = (await api.get<{ meta: { timestamp: string }; data: PostsServiceType }>(`/posts/${id}`)).data.data;
 
         setValue('title', res.title);
         setValue('description', res.description);
@@ -115,7 +113,7 @@ export const CreateOrEditPost = () => {
   /* ================= STEP HANDLERS ================= */
 
   const updateStep = useCallback((id: string, updates: Partial<Step>) => {
-    setSteps((prev) => prev.map((s) => (s.id === id ? { ...s, ...updates } : s)));
+    setSteps((prev) => prev.map((step) => (step.id === id ? { ...step, ...updates } : step)));
   }, []);
 
   const addStep = useCallback(() => {
@@ -125,7 +123,7 @@ export const CreateOrEditPost = () => {
   const removeStep = useCallback(
     (id: string) => {
       if (steps.length === 1) return;
-      setSteps((prev) => prev.filter((s) => s.id !== id));
+      setSteps((prev) => prev.filter((step) => step.id !== id));
     },
     [steps.length],
   );
@@ -162,9 +160,9 @@ export const CreateOrEditPost = () => {
       });
 
       if (isEditing) {
-        await api.put(`${BASE_URL}/posts/${id}`, formData);
+        await api.put(`/posts/${id}`, formData);
       } else {
-        await api.post(`${BASE_URL}/posts`, formData);
+        await api.post('/posts', formData);
       }
 
       setSubmitStatus('success');
@@ -226,12 +224,12 @@ export const CreateOrEditPost = () => {
                 isSelected={selectedAgents.includes(agent.id)}
                 onClick={() =>
                   setSelectedAgents((prev) =>
-                    prev.includes(agent.id) ? prev.filter((a) => a !== agent.id) : [...prev, agent.id],
+                    prev.includes(agent.id) ? prev.filter((agentId) => agentId !== agent.id) : [...prev, agent.id],
                   )
                 }
               />
             ))}
-          <button className="text-content-fg cursor-pointer" type="button" onClick={() => fetchAgents.reload}>
+          <button className="text-content-fg cursor-pointer" type="button" onClick={() => fetchAgents.reload()}>
             <RefreshCcw />
           </button>
         </div>
@@ -250,12 +248,12 @@ export const CreateOrEditPost = () => {
                 isSelected={selectedMaps.includes(map.id)}
                 onClick={() =>
                   setSelectedMaps((prev) =>
-                    prev.includes(map.id) ? prev.filter((m) => m !== map.id) : [...prev, map.id],
+                    prev.includes(map.id) ? prev.filter((mapId) => mapId !== map.id) : [...prev, map.id],
                   )
                 }
               />
             ))}
-          <button className="text-content-fg cursor-pointer" type="button" onClick={() => fetchMaps.reload}>
+          <button className="text-content-fg cursor-pointer" type="button" onClick={() => fetchMaps.reload()}>
             <RefreshCcw />
           </button>
         </div>

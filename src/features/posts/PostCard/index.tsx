@@ -1,5 +1,5 @@
 import { ReactElement } from 'react';
-import { PostsServiceType } from '@/shared/hooks/useFetchPosts';
+import type { PostsServiceType } from '@/shared/schemas/apiSchemas';
 import { Image } from '@/libs/image';
 import { PostCarousel } from './PostCarousel';
 import { PostActions } from './PostActions';

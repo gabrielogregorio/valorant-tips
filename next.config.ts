@@ -1,8 +1,16 @@
 import type { NextConfig } from 'next';
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // O next dev não escreve no AGENTS.md: as regras do projeto são mantidas à mão.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
+  env: {
+    // pnpm expõe a versão do package.json para os scripts; vira NEXT_PUBLIC_APP_VERSION no bundle.
+    NEXT_PUBLIC_APP_VERSION: process.env.npm_package_version ?? '0.0.0',
+  },
   images: {
     remotePatterns: [
       new URL('https://cdn.pixabay.com/**'),
@@ -21,8 +29,5 @@ export default withSentryConfig(nextConfig, {
 
   // Sentry SDK options
   widenClientFileUpload: true,
-  reactComponentAnnotation: { enabled: true },
   tunnelRoute: '/monitoring',
-  disableLogger: true,
-  automaticVercelMonitors: true,
 });

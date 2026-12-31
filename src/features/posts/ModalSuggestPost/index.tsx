@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import * as Dialog from '@radix-ui/react-dialog';
+import { Dialog } from 'radix-ui';
 import { X, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -80,11 +80,16 @@ export const ModalSuggestPost = ({ postId, onClose, open }: ModalSuggestPostProp
 
         <Dialog.Content
           className="fixed z-50 w-full max-w-content-desktop bg-content-bg shadow-2xl rounded-xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-h-[90vh] overflow-y-auto animate-in fade-in-0 zoom-in-95"
-          onInteractOutside={(e) => isLoading && e.preventDefault()}>
+          onInteractOutside={(event) => {
+            if (isLoading) {
+              event.preventDefault();
+            }
+          }}>
           <div className="flex items-center justify-between p-6 pb-0">
             <Dialog.Title className="text-2xl font-bold text-content-fg">Sugerir Melhoria</Dialog.Title>
             <Dialog.Close asChild>
               <button
+                type="button"
                 className="p-1.5 hover:bg-gray-100 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-content-fg"
                 disabled={isLoading}
                 aria-label="Fechar modal">

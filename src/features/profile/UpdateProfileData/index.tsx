@@ -25,7 +25,6 @@ export const UpdateProfileData = () => {
     onRemoveComplete: () => setValue('imageUrl', '', { shouldValidate: true, shouldDirty: true }),
   });
 
-  console.log(userLogged.data);
   useEffect(() => {
     if (userLogged.data) {
       const imageUrl = getValues('imageUrl');
@@ -85,7 +84,7 @@ export const UpdateProfileData = () => {
 
         {success ? <SuccessMessage text={success} /> : undefined}
 
-        <Button type="submit" variant={'primary'} disabled={isLoading || isUploading}>
+        <Button type="submit" variant="primary" disabled={isLoading || isUploading}>
           {isLoading || isUploading ? 'SALVANDO ALTERAÇÕES...' : 'SALVAR ALTERAÇÕES'}
         </Button>
       </div>

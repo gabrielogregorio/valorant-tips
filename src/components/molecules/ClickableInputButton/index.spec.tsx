@@ -4,7 +4,7 @@ import { click, render, screen } from '@/libs/test-utils/test-utils';
 
 describe('ClickableInputButton', () => {
   it('should render a default variant', async () => {
-    const clickFunction = jest.fn();
+    const clickFunction = vi.fn();
     const { container } = render(
       <ClickableInputButton
         ariaLabel="close"
@@ -28,8 +28,8 @@ describe('ClickableInputButton', () => {
   });
 
   it('should render a disabled component', async () => {
-    const fn = jest.fn();
-    const clickFunction = jest.fn();
+    const fn = vi.fn();
+    const clickFunction = vi.fn();
     const { container } = render(
       <ClickableInputButton
         ariaLabel="close"

@@ -1,2 +1,3 @@
-pnpm run format
-pnpm lint
+# Rápido de propósito: teste, audit e build rodam no CI.
+pnpm run format:check
+pnpm run lint

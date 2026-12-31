@@ -80,7 +80,7 @@ export const LoadImageBase = ({
         <div>
           <Image unoptimized src={value} width={240} height={240} alt="" className="min-h-60 min-w-60 object-cover" />
 
-          <Button className="w-full justify-start min-h-0 py-0 px-0" variant={'text'} onClick={() => onChange('')}>
+          <Button className="w-full justify-start min-h-0 py-0 px-0" variant="text" onClick={() => onChange('')}>
             <Text variant={TextVariantEnum.subtext} className="text-primary">
               remover imagem
             </Text>

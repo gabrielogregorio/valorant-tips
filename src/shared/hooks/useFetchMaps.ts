@@ -1,16 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/libs/api';
-
-export type MapsType = {
-  id: string;
-  name: string;
-  imageUrl: string;
-};
+import { mapSchema, parseApiList, type MapsType } from '@/shared/schemas/apiSchemas';
 
 export const useFetchMaps = () => {
   const { data, error, isLoading, refetch } = useQuery<MapsType[]>({
     queryKey: ['maps'],
-    queryFn: () => api.get<MapsType[]>('/maps'),
+    queryFn: async () => parseApiList(mapSchema, (await api.get<unknown>('/maps')).data),
     refetchOnWindowFocus: false,
     refetchOnReconnect: true,
     staleTime: 0,

@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+import { DropdownMenu } from 'radix-ui';
 
 type ProfileMenuProps = {
   name: string;
@@ -13,7 +13,7 @@ export const ProfileMenu = ({ name, avatarUrl, onEditProfile, onLogout }: Profil
   const initials = name
     .split(' ')
     .slice(0, 2)
-    .map((n) => n[0])
+    .map((namePart) => namePart[0])
     .join('')
     .toUpperCase();
 
@@ -21,6 +21,7 @@ export const ProfileMenu = ({ name, avatarUrl, onEditProfile, onLogout }: Profil
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
         <button
+          type="button"
           aria-label="Menu do perfil"
           className="flex items-center gap-sm cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-content-fg-contrast rounded-full">
           <div className="relative w-10 h-10 rounded-full overflow-hidden bg-accent-radiant border-2 border-content-fg-contrast flex items-center justify-center shrink-0">

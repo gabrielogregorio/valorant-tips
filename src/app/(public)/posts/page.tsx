@@ -1,7 +1,8 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { PostsServiceType, useFetchStablePosts } from '@/shared/hooks/useFetchPosts';
+import { useFetchStablePosts } from '@/shared/hooks/useFetchPosts';
+import type { PostsServiceType } from '@/shared/schemas/apiSchemas';
 import { TitleAndSubtitle } from '@/molecules/TitleAndSubTitle';
 import { PostCard } from '@Features/posts/PostCard';
 import { PageContainer } from '@/atoms/PageContainer';
@@ -10,8 +11,8 @@ import { Skeleton } from '@/molecules/Skeleton';
 export default function Page() {
   const searchParams = useSearchParams();
 
-  const agents = searchParams.get('agents')!;
-  const maps = searchParams.get('maps')!;
+  const agents = searchParams.get('agents') ?? '';
+  const maps = searchParams.get('maps') ?? '';
 
   // TODO: analyze
   const { posts, isLoading, error } = useFetchStablePosts();
@@ -44,7 +45,6 @@ export default function Page() {
     );
   }
 
-  console.log(error);
   if (error) {
     return <div>Error</div>;
   }

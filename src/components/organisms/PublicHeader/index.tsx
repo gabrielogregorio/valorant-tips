@@ -7,7 +7,7 @@ import { tailwindMerge } from '@/libs/mergeClasses';
 import { RouteScreensEnum } from '@/shared/@types/routeScreenEnum';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 const getVariantStyles = (active: boolean) => {
   if (active) {
@@ -86,7 +86,7 @@ export const PublicHeader = () => {
           onClick={handleCloseMenu}
           className="hover:scale-[1.02] transition-transform duration-300">
           <Text
-            variant={TextVariantEnum['h1']}
+            variant={TextVariantEnum.h1}
             as={TextAsEnum.span}
             className="w-full text-content-fg-contrast font-bold text-xl md:text-2xl tracking-tight">
             VALORANT TIPS
@@ -94,6 +94,7 @@ export const PublicHeader = () => {
         </Link>
 
         <button
+          type="button"
           className="md:hidden p-2 text-content-fg-contrast hover:opacity-80 transition-opacity cursor-pointer"
           aria-expanded={isMenuOpen}
           aria-label={isMenuOpen ? 'Fechar Menu Principal' : 'Abrir Menu Principal'}

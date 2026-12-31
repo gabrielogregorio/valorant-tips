@@ -44,7 +44,6 @@ export const useProfileNewPasswordAccountFormController = () => {
 
       setErrorMessage(errorMessage);
       setIsLoading(false);
-      console.log('error');
       return;
     }
 

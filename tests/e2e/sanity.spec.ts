@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test('sanity check e2e', async () => {
-  expect(true).toBe(true);
+test('a home responde e tem o título do site', async ({ page }) => {
+  const response = await page.goto('/');
+
+  expect(response?.ok()).toBe(true);
+  await expect(page).toHaveTitle(/Valorant Tips/i);
 });

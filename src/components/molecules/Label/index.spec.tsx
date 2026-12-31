@@ -17,7 +17,7 @@ describe('Label', () => {
 
     expect(component).toBeInTheDocument();
     expect(component!.tagName).toBe('LABEL');
-    expect(component).toHaveClass('text-content-fg-subcontent');
+    expect(component).toHaveClass('text-neutral-100');
     expect(component).toHaveAttribute('aria-disabled', 'false');
   });
 

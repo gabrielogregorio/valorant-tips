@@ -2,7 +2,8 @@
 
 import { TitleAndSubtitle } from '@/molecules/TitleAndSubTitle';
 import { Loader2, AlertCircle } from 'lucide-react';
-import { PostsServiceType, useFetchStablePosts } from '@/shared/hooks/useFetchPosts';
+import { useFetchStablePosts } from '@/shared/hooks/useFetchPosts';
+import type { PostsServiceType } from '@/shared/schemas/apiSchemas';
 import { PostCard } from '@/features/posts/PostCard';
 import { AdminPageContainer } from '@/atoms/AdminPageContainer';
 

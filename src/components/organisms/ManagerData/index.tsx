@@ -2,7 +2,7 @@
 
 import { Text, TextVariantEnum } from '@/atoms/Text';
 import { Button } from '@/molecules/Button';
-import { AgentType } from '@/shared/hooks/useFetchAgents';
+import type { AgentType } from '@/shared/schemas/apiSchemas';
 import { AgentList } from '@Features/agents/AgentList';
 import { ModalCreateOrUpdateAgent } from '@Features/agents/ModalCreateOrUpdateAgent';
 import { MapListAdmin } from '@Features/maps/MapListAdmin';

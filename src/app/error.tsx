@@ -4,7 +4,7 @@
 
 import { useEffect } from 'react';
 
-const Error = ({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) => {
+const ErrorPage = ({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) => {
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -19,4 +19,4 @@ const Error = ({ error, reset }: { error: Error & { digest?: string }; reset: ()
   );
 };
 
-export default Error;
+export default ErrorPage;

@@ -89,7 +89,7 @@ const CreateAccount = () => {
 
             {success ? <SuccessMessage text={success} /> : undefined}
 
-            <Button type="submit" variant={'primary'} disabled={isLoading} className="h-12 w-full rounded-xl">
+            <Button type="submit" variant="primary" disabled={isLoading} className="h-12 w-full rounded-xl">
               {isLoading ? 'CRIANDO...' : 'CRIAR CONTA'}
             </Button>
 

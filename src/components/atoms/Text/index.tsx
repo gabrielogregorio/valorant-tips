@@ -2,25 +2,25 @@ import { ReactNode } from 'react';
 import { tailwindMerge } from '@/libs/mergeClasses';
 
 export enum TextAsEnum {
-  'h1' = 'h1',
-  'h2' = 'h2',
-  'p' = 'p',
-  'span' = 'span',
+  h1 = 'h1',
+  h2 = 'h2',
+  p = 'p',
+  span = 'span',
 }
 
 export enum TextVariantEnum {
   '9xl' = '9xl',
   '6xl' = '6xl',
-  'h1' = 'h1',
-  'h2' = 'h2',
-  'h3' = 'h3',
-  'h2Highlight' = 'h2Highlight',
-  'text' = 'text',
-  'textUnderline' = 'textUnderline',
-  'textBold' = 'textBold',
-  'subtext' = 'subtext',
-  'button' = 'button',
-  'link' = 'link',
+  h1 = 'h1',
+  h2 = 'h2',
+  h3 = 'h3',
+  h2Highlight = 'h2Highlight',
+  text = 'text',
+  textUnderline = 'textUnderline',
+  textBold = 'textBold',
+  subtext = 'subtext',
+  button = 'button',
+  link = 'link',
 }
 
 type TextProps = {

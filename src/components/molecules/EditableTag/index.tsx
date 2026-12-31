@@ -39,7 +39,7 @@ export const EditableTag = ({
         <input
           type="text"
           value={editValue}
-          onChange={(e) => setEditValue(e.target.value)}
+          onChange={(event) => setEditValue(event.target.value)}
           className="flex-1 px-2 py-1 border rounded"
           autoFocus
         />

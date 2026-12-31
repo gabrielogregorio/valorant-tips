@@ -6,7 +6,7 @@ test.describe('Home Page Accessibility & SSR Integration', () => {
     await page.goto('/');
 
     await page.waitForSelector('text=Fracture');
-    await page.waitForSelector('text=Icebox');
+    await page.waitForSelector('text=Ascent');
 
     const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
     await page.screenshot({ path: `e2e-screenshots/home-accessibility-${testInfo.project.name}.png`, fullPage: true });
