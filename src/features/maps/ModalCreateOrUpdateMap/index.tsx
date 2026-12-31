@@ -1,8 +1,7 @@
 'use client';
 
-import { Portal } from 'radix-ui';
+import { Portal, Dialog } from 'radix-ui';
 import { useEffect, useState } from 'react';
-import * as Dialog from '@radix-ui/react-dialog';
 import { X, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,7 +22,7 @@ interface MapModalProps {
   map?: ValorantMap | null;
   onClose: () => void;
   open: boolean;
-  // eslint-disable-next-line no-unused-vars
+
   onSuccess?: (savedMap: ValorantMap) => void;
 }
 
@@ -37,15 +36,13 @@ const mapSchema = z.object({
 
 type MapFormValues = z.infer<typeof mapSchema>;
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
-
 async function createMap(data: MapFormValues, imageFile: File): Promise<ValorantMap> {
   const formData = new FormData();
   formData.append('name', data.name);
   formData.append('image', imageFile);
 
   try {
-    const res = await api.post<ValorantMap>(`${BASE_URL}/maps`, formData);
+    const res = await api.post<ValorantMap>(`/maps`, formData);
     return res.data;
   } catch (err: unknown) {
     throw new Error(err instanceof Error ? err.message : 'Erro ao criar mapa');
@@ -61,7 +58,7 @@ async function updateMap(id: string, data: MapFormValues, imageFile?: File): Pro
   }
 
   try {
-    const res = await api.put<ValorantMap>(`${BASE_URL}/maps/${id}`, formData);
+    const res = await api.put<ValorantMap>(`/maps/${id}`, formData);
     return res.data;
   } catch (err: unknown) {
     throw new Error(err instanceof Error ? err.message : 'Erro ao atualizar mapa');
@@ -84,7 +81,7 @@ export const ModalCreateOrUpdateMap = ({ map, onClose, onSuccess, open }: MapMod
     control,
     handleSubmit,
     setValue,
-    watch,
+    getValues,
     formState: { errors, isValid },
   } = useForm<MapFormValues>({
     resolver: zodResolver(mapSchema),
@@ -94,12 +91,12 @@ export const ModalCreateOrUpdateMap = ({ map, onClose, onSuccess, open }: MapMod
 
   useEffect(() => {
     const syncExternalValueWithInputField = () => {
-      if (map?.name && watch('name') !== map?.name) {
+      if (map?.name && getValues('name') !== map?.name) {
         setValue('name', map.name);
       }
     };
     syncExternalValueWithInputField();
-  }, [map?.name, watch, setValue]);
+  }, [map?.name, getValues, setValue]);
 
   const isLoading = submitStatus === 'loading';
   const hasImage = !!imageFile || !!imagePreview;
@@ -117,8 +114,8 @@ export const ModalCreateOrUpdateMap = ({ map, onClose, onSuccess, open }: MapMod
     try {
       let saved: ValorantMap;
 
-      if (isEditing) {
-        saved = await updateMap(map!.id, data, imageFile ?? undefined);
+      if (isEditing && map) {
+        saved = await updateMap(map.id, data, imageFile ?? undefined);
       } else {
         if (!imageFile) throw new Error('Imagem obrigatória');
         saved = await createMap(data, imageFile);
@@ -140,13 +137,18 @@ export const ModalCreateOrUpdateMap = ({ map, onClose, onSuccess, open }: MapMod
 
         <Dialog.Content
           className="fixed z-50 w-full max-w-content-desktop bg-content-bg shadow-2xl rounded-xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-h-[90vh] overflow-y-auto animate-in fade-in-0 zoom-in-95"
-          onInteractOutside={(e) => isLoading && e.preventDefault()}>
+          onInteractOutside={(event) => {
+            if (isLoading) {
+              event.preventDefault();
+            }
+          }}>
           <div className="flex items-center justify-between p-6 pb-0">
             <Dialog.Title className="text-2xl font-bold text-content-fg">
               {isEditing ? 'Editar Mapa' : 'Criar Mapa'}
             </Dialog.Title>
             <Dialog.Close asChild>
               <button
+                type="button"
                 className="p-1.5 hover:bg-gray-100 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-content-fg"
                 disabled={isLoading}
                 aria-label="Fechar modal">

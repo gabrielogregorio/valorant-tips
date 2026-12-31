@@ -76,7 +76,7 @@ export const StepEditor = ({ step, index, onUpdate, onRemove, canMoveUp, canMove
         <div className="flex-1">
           <textarea
             value={step.description}
-            onChange={(e) => onUpdate(step.id, { description: e.target.value })}
+            onChange={(event) => onUpdate(step.id, { description: event.target.value })}
             placeholder="Descrição do passo"
             className="w-full px-3 py-2 border rounded resize-none h-full min-h-[120px] text-content-fg border-content-fg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
           />

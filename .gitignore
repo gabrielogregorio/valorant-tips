@@ -13,11 +13,9 @@
 e2e-screenshots
 eslint-config-debug.json
 temp-config.json
-debug-storybook.log
 # testing
 FETCH_HEAD
 /coverage
-FETCH_HEAD
 .mock-log
 .next-dev-log
 # next.js
@@ -38,8 +36,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files: só os exemplos e o de teste (sem segredo) entram no git
 .env*
+!.env.example
+!.env.test
 
 # vercel
 .vercel
@@ -56,6 +56,4 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 
-*storybook.log
-storybook-static
 .features-gen

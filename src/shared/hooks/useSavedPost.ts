@@ -1,15 +1,13 @@
 'use client';
 
-import { useCallback, useState } from 'react';
-import { getSavedIds, toggleSaved } from '../store/postInteractions';
+import { usePostInteractionsStore } from '@/shared/store/postInteractions';
+import { useHydratePostInteractions } from './usePostInteractions';
 
 export function useSavedPost() {
-  const [savedIds, setSavedIds] = useState<string[]>(() => getSavedIds());
+  useHydratePostInteractions();
 
-  const toggle = useCallback((id: string) => {
-    toggleSaved(id);
-    setSavedIds(getSavedIds());
-  }, []);
+  const savedIds = usePostInteractionsStore((state) => state.savedIds);
+  const toggle = usePostInteractionsStore((state) => state.toggleSaved);
 
   return { savedIds, toggle };
 }

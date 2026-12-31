@@ -30,7 +30,7 @@ export default function Breadcrumb({ entries }: BreadcrumbProperties) {
           const canNavigate = Boolean(entry.href) && !isCurrentPage;
 
           return (
-            <li key={`${entry.label}-${index}`} className="flex min-w-0 items-center whitespace-nowrap">
+            <li key={entry.href ?? entry.label} className="flex min-w-0 items-center whitespace-nowrap">
               {canNavigate ? (
                 <Link
                   href={entry.href as string}

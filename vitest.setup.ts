@@ -1,16 +1,23 @@
 import '@testing-library/jest-dom/vitest';
-import { expect, vi } from 'vitest';
-import * as matchers from 'jest-axe';
+import type { AxeResults } from 'axe-core';
+import { expect } from 'vitest';
 
-expect.extend(matchers.toHaveNoViolations);
+expect.extend({
+  toHaveNoViolations(results: AxeResults) {
+    const { violations } = results;
 
-// Polyfill for jest methods if used in tests
+    return {
+      pass: violations.length === 0,
+      message: () =>
+        violations.length === 0
+          ? 'Esperava violações de acessibilidade, mas não houve nenhuma'
+          : violations.map((item) => `${item.id}: ${item.help} (${item.nodes.length} nós)`).join('\n'),
+    };
+  },
+});
 
-globalThis.jest = {
-  fn: vi.fn,
-  spyOn: vi.spyOn,
-  mock: vi.mock,
-  clearAllMocks: vi.clearAllMocks,
-  resetAllMocks: vi.resetAllMocks,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-} as any;
+declare module 'vitest' {
+  interface Matchers {
+    toHaveNoViolations: () => void;
+  }
+}

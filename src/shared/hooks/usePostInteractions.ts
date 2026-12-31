@@ -1,34 +1,28 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import { getPostStatus, toggleSaved, toggleTested, type PostInteractionStatus } from '@/shared/store/postInteractions';
+import { useEffect } from 'react';
+import { usePostInteractionsStore } from '@/shared/store/postInteractions';
 
-export function usePostInteractions(id: string) {
-  const [status, setStatus] = useState<PostInteractionStatus>({
-    saved: false,
-    tested: false,
-  });
+export const useHydratePostInteractions = () => {
+  const hydrate = usePostInteractionsStore((state) => state.hydrate);
 
   useEffect(() => {
-    setStatus(getPostStatus(id));
-  }, [id]);
+    hydrate();
+  }, [hydrate]);
+};
 
-  const toggleSavedState = useCallback(() => {
-    const next = toggleSaved(id);
-    setStatus((prev) => ({ ...prev, saved: next }));
-    return next;
-  }, [id]);
+export function usePostInteractions(id: string) {
+  useHydratePostInteractions();
 
-  const toggleTestedState = useCallback(() => {
-    const next = toggleTested(id);
-    setStatus((prev) => ({ ...prev, tested: next }));
-    return next;
-  }, [id]);
+  const saved = usePostInteractionsStore((state) => state.savedIds.includes(id));
+  const tested = usePostInteractionsStore((state) => state.testedIds.includes(id));
+  const toggleSaved = usePostInteractionsStore((state) => state.toggleSaved);
+  const toggleTested = usePostInteractionsStore((state) => state.toggleTested);
 
   return {
-    saved: status.saved,
-    tested: status.tested,
-    toggleSaved: toggleSavedState,
-    toggleTested: toggleTestedState,
+    saved,
+    tested,
+    toggleSaved: () => toggleSaved(id),
+    toggleTested: () => toggleTested(id),
   };
 }

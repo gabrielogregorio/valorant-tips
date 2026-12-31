@@ -18,12 +18,15 @@ export const useImageUpload = ({
   const [imagePreview, setImagePreview] = useState<string | undefined>(initialImage);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [previousInitialImage, setPreviousInitialImage] = useState(initialImage);
 
-  useEffect(() => {
+  // Ajuste durante o render (padrão recomendado pelo React) em vez de setState dentro de useEffect.
+  if (initialImage !== previousInitialImage) {
+    setPreviousInitialImage(initialImage);
     if (!imageFile) {
       setImagePreview(initialImage);
     }
-  }, [initialImage, imageFile]);
+  }
 
   useEffect(() => {
     return () => {

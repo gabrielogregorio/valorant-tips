@@ -1,6 +1,6 @@
 import { Image } from '@/libs/image';
 import { Text, TextVariantEnum } from '@/atoms/Text';
-import { AgentType } from '@/shared/hooks/useFetchAgents';
+import type { AgentType } from '@/shared/schemas/apiSchemas';
 
 export const AgentList = ({ agents, onEdit }: { agents: AgentType[]; onEdit: (map: AgentType) => void }) => {
   return (

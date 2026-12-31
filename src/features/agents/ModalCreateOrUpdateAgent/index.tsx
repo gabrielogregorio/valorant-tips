@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
-import * as Dialog from '@radix-ui/react-dialog';
+import { Dialog, Portal } from 'radix-ui';
 import { X, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ImageUploadPreview } from '@/molecules/ImageUploadPreview/ImageLoad';
 import { Button } from '@/molecules/Button';
-import { AgentType } from '@/shared/hooks/useFetchAgents';
+import type { AgentType } from '@/shared/schemas/apiSchemas';
 import { useImageUpload } from '@/shared/hooks/useImageUpload';
-import { Portal } from 'radix-ui';
 import { api } from '@/libs/api';
 import { TextFieldFormExternal } from '@/libs/react-hook-form/TextFieldForm';
 
@@ -16,7 +15,7 @@ interface AgentModalProps {
   agent?: AgentType | null;
   onClose: () => void;
   open: boolean;
-  // eslint-disable-next-line no-unused-vars
+
   onSuccess?: (savedMap: AgentType) => void;
 }
 
@@ -30,15 +29,13 @@ const agentSchema = z.object({
 
 type MapFormValues = z.infer<typeof agentSchema>;
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
-
 async function createAgent(data: MapFormValues, imageFile: File): Promise<AgentType> {
   const formData = new FormData();
   formData.append('name', data.name);
   formData.append('image', imageFile);
 
   try {
-    const res = await api.post<AgentType>(`${BASE_URL}/agents`, formData);
+    const res = await api.post<AgentType>(`/agents`, formData);
     return res.data;
   } catch (err: unknown) {
     throw new Error(err instanceof Error ? err.message : 'Erro ao criar agente');
@@ -54,7 +51,7 @@ async function updateAgent(id: string, data: MapFormValues, imageFile?: File): P
   }
 
   try {
-    const res = await api.put<AgentType>(`${BASE_URL}/agents/${id}`, formData);
+    const res = await api.put<AgentType>(`/agents/${id}`, formData);
     return res.data;
   } catch (err: unknown) {
     throw new Error(err instanceof Error ? err.message : 'Erro ao atualizar agente');
@@ -79,7 +76,7 @@ export const ModalCreateOrUpdateAgent = ({ agent, onClose, onSuccess, open }: Ag
     control,
     handleSubmit,
     setValue,
-    watch,
+    getValues,
     formState: { errors, isValid },
   } = useForm<MapFormValues>({
     resolver: zodResolver(agentSchema),
@@ -92,12 +89,12 @@ export const ModalCreateOrUpdateAgent = ({ agent, onClose, onSuccess, open }: Ag
 
   useEffect(() => {
     const syncExternalValueWithInputField = () => {
-      if (agent?.name && watch('name') !== agent?.name) {
+      if (agent?.name && getValues('name') !== agent?.name) {
         setValue('name', agent.name);
       }
     };
     syncExternalValueWithInputField();
-  }, [agent?.name, watch, setValue]);
+  }, [agent?.name, getValues, setValue]);
 
   const onSubmit = async (data: MapFormValues) => {
     if (!imageFile && !imagePreview) {
@@ -111,8 +108,8 @@ export const ModalCreateOrUpdateAgent = ({ agent, onClose, onSuccess, open }: Ag
     try {
       let saved: AgentType;
 
-      if (isEditing) {
-        saved = await updateAgent(agent!.id, data, imageFile ?? undefined);
+      if (isEditing && agent) {
+        saved = await updateAgent(agent.id, data, imageFile ?? undefined);
       } else {
         if (!imageFile) throw new Error('Imagem obrigatória');
         saved = await createAgent(data, imageFile);
@@ -134,13 +131,18 @@ export const ModalCreateOrUpdateAgent = ({ agent, onClose, onSuccess, open }: Ag
 
         <Dialog.Content
           className="fixed z-50 w-full max-w-content-desktop bg-content-bg shadow-2xl rounded-xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-h-[90vh] overflow-y-auto animate-in fade-in-0 zoom-in-95"
-          onInteractOutside={(e) => isLoading && e.preventDefault()}>
+          onInteractOutside={(event) => {
+            if (isLoading) {
+              event.preventDefault();
+            }
+          }}>
           <div className="flex items-center justify-between p-6 pb-0">
             <Dialog.Title className="text-2xl font-bold text-content-fg">
               {isEditing ? 'Editar Agente' : 'Criar Agente'}
             </Dialog.Title>
             <Dialog.Close asChild>
               <button
+                type="button"
                 className="p-1.5 hover:bg-gray-100 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-content-fg"
                 disabled={isLoading}
                 aria-label="Fechar modal">

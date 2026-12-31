@@ -62,9 +62,8 @@ const resources = {
   },
 };
 
-i18next.init({
+void i18next.init({
   lng: 'pt',
-  debug: true,
   resources,
 });
 

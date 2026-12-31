@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "sourceMap": true,
-    "target": "ES2017",
+    "target": "ES2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "types": ["vitest/globals", "@testing-library/jest-dom"],
     "allowJs": true,
@@ -20,15 +20,14 @@
         "name": "next"
       }
     ],
-    "baseUrl": "./",
     "paths": {
-      "@/atoms/*": ["src/components/atoms/*"],
-      "@/molecules/*": ["src/components/molecules/*"],
-      "@/organisms/*": ["src/components/organisms/*"],
+      "@/atoms/*": ["./src/components/atoms/*"],
+      "@/molecules/*": ["./src/components/molecules/*"],
+      "@/organisms/*": ["./src/components/organisms/*"],
       "@/shared/*": ["./src/shared/*"],
       "@/libs/*": ["./src/libs/*"],
       "@/types/*": ["./src/shared/@types/*"],
-      "@Features/*": ["src/features/*"],
+      "@Features/*": ["./src/features/*"],
       "@/*": ["./src/*"]
     }
   },
@@ -36,10 +35,10 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
+    "**/*.mts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts",
     ".next/dev/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "**/*.stories.tsx", "**/*.stories.ts"]
+  "exclude": ["node_modules"]
 }

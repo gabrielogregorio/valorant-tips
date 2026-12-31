@@ -1,6 +1,5 @@
-import { api } from '@/libs/api';
 import { formatI18n } from '@/libs/i18n';
-import { useRequestCacheCustomSwr } from '@/libs/useRequestCache';
+import { useApiQuery } from '@/libs/useRequestCache';
 
 type UserType = {
   imageUrl: string;
@@ -9,9 +8,7 @@ type UserType = {
 };
 
 export const useFetchUserLogged = () => {
-  const { data, error, isLoading, mutate } = useRequestCacheCustomSwr('/users/me', (url: string) =>
-    api.get<UserType>(url),
-  );
+  const { data, error, isLoading, mutate } = useApiQuery<UserType>('/users/me');
 
   return {
     data,

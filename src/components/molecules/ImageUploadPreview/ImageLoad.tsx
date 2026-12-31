@@ -19,8 +19,8 @@ export const ImageUploadPreview = ({
   hasInitialImage,
   label = 'Escolher Imagem',
 }: ImageUploadPreviewProps) => {
-  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
     if (file) {
       onImageSelect(file);
     }

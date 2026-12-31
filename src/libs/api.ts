@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/nextjs';
 import { authCookieName } from '@/shared/constants/cookies';
-import { NEXT_PUBLIC_API_HOST } from '@/shared/envs';
+import { API_INTERNAL_HOST, NEXT_PUBLIC_API_HOST } from '@/shared/envs';
 import { ApiError } from '@/shared/services/ApiError';
 
 export class HttpError extends Error {
@@ -16,6 +16,14 @@ export class HttpError extends Error {
 
 type MiddlewareRequest = (config: RequestInit) => RequestInit | Promise<RequestInit>;
 type MiddlewareResponse = (response: Response) => Response | Promise<Response>;
+
+const serializeBody = (body: unknown): BodyInit | undefined => {
+  if (body instanceof FormData) {
+    return body;
+  }
+
+  return body === undefined ? undefined : JSON.stringify(body);
+};
 
 class HttpClientFetch {
   private baseURL: string;
@@ -35,8 +43,8 @@ class HttpClientFetch {
         const message = errorData?.message;
         const error = errorData?.error;
 
-        if (message && typeof message === 'string' && error && typeof error === 'string') {
-          throw new ApiError(message, error);
+        if (typeof message === 'string' && typeof error === 'string') {
+          throw new ApiError(message, error, response.status);
         }
       }
       return response;
@@ -57,8 +65,14 @@ class HttpClientFetch {
       try {
         const { cookies } = await import('next/headers');
         const cookieStore = await cookies();
-        return (await cookieStore).get(authCookieName)?.value;
-      } catch {
+
+        return cookieStore.get(authCookieName)?.value;
+      } catch (error) {
+        // Erros internos do Next (ex.: "esta página é dinâmica") precisam subir, senão a página
+        // vira estática e o build passa a chamar a API.
+        const { unstable_rethrow: rethrowNextInternalError } = await import('next/navigation');
+        rethrowNextInternalError(error);
+
         return undefined;
       }
     } else {
@@ -70,11 +84,12 @@ class HttpClientFetch {
 
   private async request<T>(path: string, options: RequestInit = {}): Promise<{ data: T }> {
     return await Sentry.withScope(async (scope) => {
-      const isFormData = options.body instanceof FormData;
+      // Content-Type só quando há corpo JSON: em GET ele forçaria um preflight de CORS a cada requisição.
+      const hasJsonBody = typeof options.body === 'string';
       const config: RequestInit = {
         ...options,
         headers: {
-          ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
+          ...(hasJsonBody ? { 'Content-Type': 'application/json' } : {}),
           ...options.headers,
         },
       };
@@ -84,7 +99,7 @@ class HttpClientFetch {
       if (token) {
         config.headers = {
           ...config.headers,
-          authorization: token,
+          authorization: `Bearer ${token}`,
         };
       }
 
@@ -94,7 +109,8 @@ class HttpClientFetch {
         finalConfig = await interceptor(finalConfig);
       }
 
-      const url = path.startsWith('http') ? path : `${this.baseURL}${path}`;
+      const baseURL = typeof window === 'undefined' ? API_INTERNAL_HOST : this.baseURL;
+      const url = path.startsWith('http') ? path : `${baseURL}${path}`;
 
       scope.setTag('component', 'HttpClientFetch');
       scope.setTag('url', url);
@@ -116,12 +132,12 @@ class HttpClientFetch {
         const data = await response.json();
         return { data };
       } catch (error) {
-        if (error instanceof HttpError) {
+        // 4xx é resposta esperada (login errado, validação, 401): não polui o Sentry.
+        const status = error instanceof ApiError || error instanceof HttpError ? error.status : 0;
+        if (status === 0 || status >= 500) {
           Sentry.captureException(error, {
-            extra: { path, status: error.status, body: error.body },
+            extra: { path, status, body: error instanceof HttpError ? error.body : undefined },
           });
-        } else {
-          Sentry.captureException(error, { extra: { path } });
         }
         throw error;
       }
@@ -136,7 +152,7 @@ class HttpClientFetch {
     return this.request<T>(path, {
       ...options,
       method: 'POST',
-      body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined,
+      body: serializeBody(body),
     });
   }
 
@@ -144,7 +160,7 @@ class HttpClientFetch {
     return this.request<T>(path, {
       ...options,
       method: 'PUT',
-      body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined,
+      body: serializeBody(body),
     });
   }
 
@@ -152,7 +168,7 @@ class HttpClientFetch {
     return this.request<T>(path, {
       ...options,
       method: 'PATCH',
-      body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined,
+      body: serializeBody(body),
     });
   }
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactElement, useState, useId } from 'react';
-import { PostsServiceType } from '@/shared/hooks/useFetchPosts';
+import type { PostsServiceType } from '@/shared/schemas/apiSchemas';
 import { Image } from '@/libs/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/molecules/Button';

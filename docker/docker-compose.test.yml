@@ -1,3 +1,5 @@
+name: valorant-tips-test
+
 services:
   valorant-tips-test:
     container_name: valorant-tips-test

@@ -1,6 +1,6 @@
-FROM node:22-slim
+# 24-slim (presa pelo digest: atualizar o digest junto com a versão)
+FROM node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
 
-# Install latest pnpm through node corepack module (standard secure way)
 RUN corepack enable pnpm
 
 # Create app directory and set right permissions BEFORE switching users
@@ -12,12 +12,12 @@ USER node
 WORKDIR /usr/src/app
 
 COPY --chown=node:node package.json pnpm-lock.yaml ./
-RUN pnpm install
+RUN pnpm install --frozen-lockfile
 
 EXPOSE 3000
 
-# Basic healthcheck on default dev port
+# node:24-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 não traz curl: o healthcheck usa o fetch do próprio Node.
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
-  CMD curl -f http://localhost:3000/ || exit 1
+  CMD node -e "fetch('http://localhost:3000/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 
 CMD ["pnpm", "run", "dev"]

@@ -1,8 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { a11yValidations } from '@/libs/test-utils/a11y';
 import Breadcrumb from './index';
-
-expect.extend(toHaveNoViolations);
 
 describe('Breadcrumb', () => {
   const entriesList = [{ label: 'Início', href: '/' }, { label: 'Mapas', href: '/map' }, { label: 'Agentes' }];
@@ -30,7 +28,7 @@ describe('Breadcrumb', () => {
 
   it('should not violate accessibility standards', async () => {
     const { container } = render(<Breadcrumb entries={entriesList} />);
-    const results = await axe(container);
+    const results = await a11yValidations(container);
     expect(results).toHaveNoViolations();
   });
 

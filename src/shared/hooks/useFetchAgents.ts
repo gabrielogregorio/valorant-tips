@@ -1,16 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/libs/api';
-
-export type AgentType = {
-  id: string;
-  name: string;
-  imageUrl: string;
-};
+import { agentSchema, parseApiList, type AgentType } from '@/shared/schemas/apiSchemas';
 
 export const useFetchAgents = () => {
   const { data, error, isLoading, refetch } = useQuery<AgentType[]>({
     queryKey: ['agents'],
-    queryFn: async () => (await api.get<AgentType[]>('/agents')).data,
+    queryFn: async () => parseApiList(agentSchema, (await api.get<unknown>('/agents')).data),
     refetchOnWindowFocus: false,
     refetchOnReconnect: true,
     staleTime: 0,

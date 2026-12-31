@@ -4,7 +4,7 @@ import { render, screen } from '@/libs/test-utils/test-utils';
 
 describe('InputTagBase', () => {
   it('should render a default variant', async () => {
-    const fn = jest.fn();
+    const fn = vi.fn();
     const { container } = render(
       <InputTagBase
         id="example"
@@ -28,7 +28,7 @@ describe('InputTagBase', () => {
   });
 
   it('should render a update and visible variant', async () => {
-    const fn = jest.fn();
+    const fn = vi.fn();
     const { container } = render(
       <InputTagBase
         id="example"
@@ -49,7 +49,7 @@ describe('InputTagBase', () => {
   });
 
   it('should render a update and hidden variant', async () => {
-    const fn = jest.fn();
+    const fn = vi.fn();
     const { container } = render(
       <InputTagBase
         id="example"

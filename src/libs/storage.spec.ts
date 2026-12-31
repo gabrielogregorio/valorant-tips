@@ -53,7 +53,7 @@ describe('storage utility', () => {
 
     it('should handle errors gracefully if setItem fails', () => {
       const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-      vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
         throw new Error('Quota exceeded');
       });
 

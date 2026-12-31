@@ -12,7 +12,7 @@ describe('HelpText', () => {
 
     expect(component).toBeInTheDocument();
     expect(component!.tagName).toBe('DIV');
-    expect(component).toHaveClass('text-content-fg-subcontent');
+    expect(component).toHaveClass('text-neutral-100');
   });
 
   it('should render a disable variant', async () => {

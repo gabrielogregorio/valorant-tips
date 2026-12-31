@@ -3,9 +3,9 @@ import { render, screen, click } from '@/libs/test-utils/test-utils';
 
 describe('Button', () => {
   it('should render a primary variant and click', async () => {
-    const clickFunction = jest.fn();
+    const clickFunction = vi.fn();
     render(
-      <Button variant={'primary'} onClick={clickFunction}>
+      <Button variant="primary" onClick={clickFunction}>
         Example
       </Button>,
     );
@@ -24,9 +24,9 @@ describe('Button', () => {
   });
 
   it('should render a secondary variant and click', async () => {
-    const clickFunction = jest.fn();
+    const clickFunction = vi.fn();
     render(
-      <Button variant={'secondary'} onClick={clickFunction}>
+      <Button variant="secondary" onClick={clickFunction}>
         Example
       </Button>,
     );
@@ -45,9 +45,9 @@ describe('Button', () => {
   });
 
   it('should render a text variant and click', async () => {
-    const clickFunction = jest.fn();
+    const clickFunction = vi.fn();
     render(
-      <Button variant={'text'} onClick={clickFunction}>
+      <Button variant="text" onClick={clickFunction}>
         Example
       </Button>,
     );
@@ -65,9 +65,9 @@ describe('Button', () => {
   });
 
   it('should render any variant disabled and try click', async () => {
-    const clickFunction = jest.fn();
+    const clickFunction = vi.fn();
     render(
-      <Button variant={'primary'} onClick={clickFunction} disabled>
+      <Button variant="primary" onClick={clickFunction} disabled>
         Example
       </Button>,
     );

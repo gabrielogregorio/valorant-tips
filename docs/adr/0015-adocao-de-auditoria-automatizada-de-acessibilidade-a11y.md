@@ -12,7 +12,7 @@ Para garantir que o projeto seja inclusivo e atenda aos padrões modernos de web
 
 Decidimos implementar uma pipeline de acessibilidade composta por:
 
-1. **Auditoria de Componentes:** Uso de `jest-axe` com Vitest para validar o DOM gerado por componentes individuais.
+1. **Auditoria de Componentes:** Uso de `axe-core` com Vitest (matcher próprio `toHaveNoViolations` em `vitest.setup.ts`; o `jest-axe` saiu em 2026-12-31) para validar o DOM gerado por componentes individuais.
 2. **Auditoria End-to-End:** Uso de `@axe-core/playwright` para auditorias em páginas completas e fluxos de usuário.
 3. **Automação (CI):** Execução automática dessas validações em Pull Requests via GitHub Actions.
 
