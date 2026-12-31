@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { Dialog } from 'radix-ui';
+import { Dialog, Portal } from 'radix-ui';
 import { X, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Button } from '@/molecules/Button';
-import { Portal } from 'radix-ui';
 import { api } from '@/libs/api';
 import { TextFieldFormExternal } from '@/libs/react-hook-form/TextFieldForm';
 import { TextAreaFormExternal } from '@/libs/react-hook-form/TextAreaForm';

@@ -1,8 +1,7 @@
 'use client';
 
-import { Portal } from 'radix-ui';
+import { Portal, Dialog } from 'radix-ui';
 import { useEffect, useState } from 'react';
-import { Dialog } from 'radix-ui';
 import { X, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';

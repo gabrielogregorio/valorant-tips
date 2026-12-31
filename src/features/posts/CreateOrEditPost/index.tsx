@@ -9,11 +9,9 @@ import { AlertCircle, CheckCircle2, Loader2, RefreshCcw } from 'lucide-react';
 import { StepEditor } from './components/StepEditor';
 import { SelectableCard } from '@/molecules/SelectableCard';
 import { useFetchAgents } from '@/shared/hooks/useFetchAgents';
-import type { AgentType } from '@/shared/schemas/apiSchemas';
+import { type AgentType, type MapsType, type PostsServiceType } from '@/shared/schemas/apiSchemas';
 import { useFetchMaps } from '@/shared/hooks/useFetchMaps';
-import type { MapsType } from '@/shared/schemas/apiSchemas';
 import { Button } from '@/molecules/Button';
-import type { PostsServiceType } from '@/shared/schemas/apiSchemas';
 import { api } from '@/libs/api';
 import { TextFieldFormExternal } from '@/libs/react-hook-form/TextFieldForm';
 

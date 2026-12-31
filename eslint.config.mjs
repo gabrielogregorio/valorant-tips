@@ -52,6 +52,9 @@ const eslintConfig = defineConfig([
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/no-inferrable-types': 'error',
 
+      // Um import por módulo: dois imports do mesmo arquivo viram um só.
+      'import/no-duplicates': ['error', { 'prefer-inline': true }],
+
       'react/button-has-type': 'error',
       'react/self-closing-comp': 'error',
       'react/jsx-boolean-value': 'error',

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Dialog } from 'radix-ui';
+import { Dialog, Portal } from 'radix-ui';
 import { X, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,7 +8,6 @@ import { ImageUploadPreview } from '@/molecules/ImageUploadPreview/ImageLoad';
 import { Button } from '@/molecules/Button';
 import type { AgentType } from '@/shared/schemas/apiSchemas';
 import { useImageUpload } from '@/shared/hooks/useImageUpload';
-import { Portal } from 'radix-ui';
 import { api } from '@/libs/api';
 import { TextFieldFormExternal } from '@/libs/react-hook-form/TextFieldForm';
 
