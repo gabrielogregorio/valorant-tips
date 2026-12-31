@@ -33,6 +33,15 @@ Verifique se as skills abaixo existem. Se faltar alguma, avise e pare. Use só a
   3. o ambiente do deploy (Vercel) e o `env` do `.github/workflows/ci.yml`, se o build do CI precisar dela.
 - `API_INTERNAL_HOST` é só do servidor: dentro do Docker a API não está em `localhost`. Fora do Docker, deixe vazio.
 
+## Dependências e cadeia de suprimentos
+
+- **Versão exata** no `package.json`, sem `^` nem `~` (o `savePrefix: ''` do `pnpm-workspace.yaml` já grava assim). O `pnpm-lock.yaml` guarda o hash de integridade de cada pacote; CI e Docker instalam com `--frozen-lockfile`.
+- **Prazo mínimo de 3 dias** (`minimumReleaseAge: 4320` no `pnpm-workspace.yaml`): o pnpm recusa versão publicada há menos tempo. Pacote comprometido costuma ser retirado nesse intervalo. Para atualizar, use a versão mais nova que já tem 3 dias. Exceção (correção de segurança urgente) entra em `minimumReleaseAgeExclude`, com o motivo no PR.
+- **Actions do GitHub presas pelo SHA completo do commit**, com a versão em comentário: `uses: actions/checkout@<sha> # v7.0.1`. Nunca `@v7` nem `@main`. Ao atualizar, resolva o SHA da tag nova (`git ls-remote https://github.com/<dono>/<action> refs/tags/<tag>`).
+- **Imagens Docker presas pelo digest**: `FROM node:24-slim@sha256:...`. Ao atualizar, pegue o digest novo com `docker buildx imagetools inspect <imagem:tag>`.
+- Vulnerabilidade em dependência transitiva se resolve com `pnpm.overrides` apontando para a versão corrigida exata, e `pnpm audit` precisa sair limpo.
+- Qualidade é local: ESLint (com `eslint-plugin-sonarjs`), Prettier, `tsc` e limite mínimo de cobertura no `vitest.config.ts`. Não há serviço externo de análise. Quando a cobertura subir, suba o limite junto.
+
 ## Arquitetura
 
 - **Componentes visuais genéricos** em `src/components/{atoms,molecules,organisms}` (Atomic Design, ADR 013). Não conhecem o domínio.

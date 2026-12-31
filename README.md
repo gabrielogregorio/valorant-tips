@@ -14,9 +14,6 @@
 
 <div align="center">
 
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/aa7397922b484be6943daaa86f16f919)](https://www.codacy.com/gh/gabrielogregorio/valorant-tips/dashboard?utm_source=github.com&utm_medium=referral&utm_content=gabrielogregorio/valorant-tips&utm_campaign=Badge_Grade)
-[![Codacy Badge](https://app.codacy.com/project/badge/Coverage/aa7397922b484be6943daaa86f16f919)](https://www.codacy.com/gh/gabrielogregorio/valorant-tips/dashboard?utm_source=github.com&utm_medium=referral&utm_content=gabrielogregorio/valorant-tips&utm_campaign=Badge_Coverage)
-
 </div>
 
 <div align="center">
@@ -50,7 +47,7 @@ Access [Valorant tips](https://valorant-tips.vercel.app/).
 ![GitHub last commit](https://img.shields.io/github/last-commit/gabrielogregorio/vavatips-frontend?style=flat-square)
 ![GitHub contributors](https://img.shields.io/github/contributors/gabrielogregorio/vavatips-frontend)
 ![GitHub language count](https://img.shields.io/github/languages/count/gabrielogregorio/vavatips-frontend)
-![GitHub repo size](https://img.shields.io/github/repo-size/gabrielogregorio/vavatips-frontend) [![Codacy Badge](https://app.codacy.com/project/badge/Grade/aa7397922b484be6943daaa86f16f919)](https://www.codacy.com/gh/gabrielogregorio/valorant-tips/dashboard?utm_source=github.com&utm_medium=referral&utm_content=gabrielogregorio/valorant-tips&utm_campaign=Badge_Grade)
+![GitHub repo size](https://img.shields.io/github/repo-size/gabrielogregorio/vavatips-frontend)
 
 ## Run Project for development
 
@@ -88,4 +85,4 @@ pnpm test:bdd         # BDD scenarios (playwright-bdd)
 
 ## Quality
 
-The CI (`.github/workflows/ci.yml`) runs format, lint, audit, build, unit, e2e and BDD tests, and sends coverage to SonarQube Cloud and Codacy.
+The CI (`.github/workflows/ci.yml`) runs format, lint (ESLint with sonarjs rules), audit, build, unit tests with a minimum coverage threshold, e2e and BDD tests. Everything also runs locally; there is no external quality service.

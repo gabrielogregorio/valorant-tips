@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import type { AgentType } from '@/shared/schemas/apiSchemas';
-import type { MapsType } from '@/shared/schemas/apiSchemas';
+import { agentSchema, parseApiList } from '@/shared/schemas/apiSchemas';
 import { Image } from '@/libs/image';
 import { TitleAndSubtitle } from '@/molecules/TitleAndSubTitle';
 import { PageContainer } from '@/atoms/PageContainer';
@@ -8,19 +7,15 @@ import { api } from '@/libs/api';
 
 export const revalidate = 20;
 
-export async function generateStaticParams() {
-  const maps = (await api.get<MapsType[]>('/maps/?filter=with-posts')).data;
-
-  return maps.map((map: AgentType) => {
-    return {
-      map: map.id,
-    };
-  });
+// Nenhum mapa é gerado no build: o build (CI, Docker) não pode depender da API no ar.
+// Cada mapa é renderizado no primeiro acesso e revalidado a cada `revalidate` segundos.
+export function generateStaticParams() {
+  return [];
 }
 
 export default async function ChoiceAgentAfterMap({ params }: { params: Promise<{ map: string }> }) {
   const { map } = await params;
-  const agentsByMap = (await api.get(`/agents/${map}/posts`)).data as AgentType[];
+  const agentsByMap = parseApiList(agentSchema, (await api.get<unknown>(`/agents/${map}/posts`)).data);
 
   return (
     <PageContainer>

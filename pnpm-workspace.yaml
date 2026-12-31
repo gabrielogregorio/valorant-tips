@@ -1,3 +1,12 @@
+# Cadeia de suprimentos: recusa pacote publicado há menos de 3 dias (4320 min).
+# Pacote comprometido costuma ser detectado e retirado nesse intervalo.
+# Emergência (correção de segurança que precisa entrar antes): adicione o nome em minimumReleaseAgeExclude.
+minimumReleaseAge: 4320
+minimumReleaseAgeExclude: []
+
+# pnpm add grava a versão exata, sem ^ nem ~.
+savePrefix: ''
+
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver

@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { Image } from '@/libs/image';
-import type { MapsType } from '@/shared/schemas/apiSchemas';
+import { mapSchema, parseApiList } from '@/shared/schemas/apiSchemas';
 import { TitleAndSubtitle } from '@/molecules/TitleAndSubTitle';
 import { PageContainer } from '@/atoms/PageContainer';
 import { api } from '@/libs/api';
 
+// Lista sempre atual e sem depender da API no build: renderiza a cada requisição.
+export const dynamic = 'force-dynamic';
+
 export default async function Page() {
-  const maps = (await api.get<MapsType[]>('/maps/?filter=with-posts')).data;
+  const maps = parseApiList(mapSchema, (await api.get<unknown>('/maps/?filter=with-posts')).data);
 
   return (
     <PageContainer>

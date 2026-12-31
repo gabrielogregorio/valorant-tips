@@ -29,5 +29,4 @@ export default withSentryConfig(nextConfig, {
 
   // Sentry SDK options
   widenClientFileUpload: true,
-  tunnelRoute: '/monitoring',
 });

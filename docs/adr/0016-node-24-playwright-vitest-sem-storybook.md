@@ -15,7 +15,8 @@ Várias decisões antigas não batiam mais com o código: o ADR 003 falava em Cy
 - **ESLint 9 flat** (`eslint.config.mjs`, substitui o ADR 009). O ESLint 10 entra quando os plugins internos do `eslint-config-next` aceitarem.
 - **Bibliotecas:** `framer-motion` → `motion`; `swr` sai (React Query já cobre); `@radix-ui/*` avulsos → pacote único `radix-ui`; `zustand` para o estado de posts salvos/testados; `clsx` + `tailwind-merge` para classes; React Query Devtools no desenvolvimento.
 - **Segurança e correção:** `src/proxy.ts` protege `/admin` no servidor; o layout do admin busca o usuário real na API; logout funcional; Sentry inicializado por `instrumentation.ts`; variáveis de ambiente só por `src/shared/envs` (regra de lint `no-restricted-properties`).
-- **CI único** (`.github/workflows/ci.yml`) com format, lint, audit, build, testes, SonarQube Cloud e Codacy.
+- **CI único** (`.github/workflows/ci.yml`) com format, lint, audit, build e testes. **Sem SonarQube Cloud nem Codacy**: a análise estática roda local pelo ESLint (`eslint-plugin-sonarjs`), e a cobertura tem limite mínimo no próprio Vitest.
+- **Cadeia de suprimentos:** dependências com versão exata, `minimumReleaseAge` de 3 dias no `pnpm-workspace.yaml` (pacote recém-publicado não entra) e actions do GitHub presas pelo SHA do commit.
 
 ## Consequências
 

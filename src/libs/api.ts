@@ -65,8 +65,14 @@ class HttpClientFetch {
       try {
         const { cookies } = await import('next/headers');
         const cookieStore = await cookies();
-        return (await cookieStore).get(authCookieName)?.value;
-      } catch {
+
+        return cookieStore.get(authCookieName)?.value;
+      } catch (error) {
+        // Erros internos do Next (ex.: "esta página é dinâmica") precisam subir, senão a página
+        // vira estática e o build passa a chamar a API.
+        const { unstable_rethrow: rethrowNextInternalError } = await import('next/navigation');
+        rethrowNextInternalError(error);
+
         return undefined;
       }
     } else {
